@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Contact, HeartPulse, PhoneCall, ShieldAlert } from 'lucide-react'
 
 import { useAuxilio } from './app-context'
+import { CallLink } from './call-link'
 import { EMPTY_ICE, STORAGE_KEYS, type IceData } from './data'
 
 type IceMode = 'edit' | 'view'
@@ -13,7 +14,7 @@ function cleanPhone(value: string) {
 }
 
 export function IceView() {
-  const { call, toast } = useAuxilio()
+  const { toast } = useAuxilio()
   const [data, setData] = useState<IceData>(EMPTY_ICE)
   const [mode, setMode] = useState<IceMode>('edit')
   const [loaded, setLoaded] = useState(false)
@@ -265,10 +266,10 @@ export function IceView() {
                     </dt>
                     <dd className="mt-0.5 text-lg font-bold break-words">{data.contacto || 'No registrado'}</dd>
                     {phone ? (
-                      <button type="button" onClick={() => call(phone)} className="btn btn-danger btn-sm mt-2.5">
+                      <CallLink number={phone} className="btn btn-danger btn-sm mt-2.5">
                         <PhoneCall className="size-4" aria-hidden="true" />
                         Llamar a mi contacto ICE
-                      </button>
+                      </CallLink>
                     ) : null}
                   </div>
                   <div className="border-b border-border py-3">

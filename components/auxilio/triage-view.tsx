@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { ArrowRight, PhoneCall, RotateCcw, Stethoscope } from 'lucide-react'
 
 import { useAuxilio } from './app-context'
+import { CallLink } from './call-link'
 import { TRIAGE_QUESTIONS, findProtocol, type TriageAnswers } from './data'
 
 const TOTAL = TRIAGE_QUESTIONS.length
@@ -20,7 +21,7 @@ function suggestedProtocolIds(answers: TriageAnswers) {
 }
 
 export function TriageView() {
-  const { call, openProtocol, navigate, primaryNumber } = useAuxilio()
+  const { openProtocol, navigate, primaryNumber } = useAuxilio()
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<TriageAnswers>({})
 
@@ -111,10 +112,10 @@ export function TriageView() {
 
           <div className="mt-5 flex flex-wrap gap-2">
             {isRed ? (
-              <button type="button" onClick={() => call()} className="btn btn-danger">
+              <CallLink className="btn btn-danger">
                 <PhoneCall className="size-4" aria-hidden="true" />
                 Llamar al {primaryNumber}
-              </button>
+              </CallLink>
             ) : null}
             <button type="button" onClick={restart} className="btn btn-primary">
               <RotateCcw className="size-4" aria-hidden="true" />

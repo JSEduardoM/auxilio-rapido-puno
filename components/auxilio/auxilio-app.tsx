@@ -17,6 +17,7 @@ import {
 import { cn } from '@/lib/utils'
 
 import { AuxilioContext, type AuxilioContextValue, type ViewId } from './app-context'
+import { CallLink, sanitizeNumber } from './call-link'
 import { DEFAULT_NUMBER, findProtocol, SECONDARY_NUMBERS, STORAGE_KEYS } from './data'
 import { DirectoryView } from './directory-view'
 import { DialModal, EmergencyNumberModal } from './emergency-modals'
@@ -43,10 +44,6 @@ const BOTTOM_NAV_LABELS: Record<ViewId, string> = {
   directorio: 'Directorio',
   botiquin: 'Botiquín',
   ice: 'ICE',
-}
-
-function sanitizeNumber(value: string) {
-  return value.replace(/[^+\d]/g, '').slice(0, 14)
 }
 
 export default function AuxilioApp() {
@@ -89,12 +86,6 @@ export default function AuxilioApp() {
   const call = useCallback(
     (raw?: string) => {
       const clean = sanitizeNumber(raw ?? primaryNumber) || DEFAULT_NUMBER
-      const inIframe = window.self !== window.top
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
-
-      if (isMobile && !inIframe) {
-        window.location.href = `tel:${clean}`
-      }
       setDialNumber(clean)
     },
     [primaryNumber],
@@ -181,16 +172,14 @@ export default function AuxilioApp() {
               })}
             </nav>
 
-            <button
-              type="button"
-              onClick={() => call()}
+            <CallLink
               className="btn btn-danger btn-sm shrink-0"
               aria-label={`Llamar al número de emergencia ${primaryNumber}`}
             >
               <Phone className="size-4" aria-hidden="true" />
               <span className="hidden sm:inline">Llamar</span>
               <span className="tabular-nums">{primaryNumber}</span>
-            </button>
+            </CallLink>
           </div>
         </header>
 
@@ -206,17 +195,16 @@ export default function AuxilioApp() {
             </p>
             <div className="flex flex-wrap items-center gap-1.5">
               {SECONDARY_NUMBERS.map((item) => (
-                <button
+                <CallLink
                   key={item.number}
-                  type="button"
-                  onClick={() => call(item.number)}
+                  number={item.number}
                   className="inline-flex items-center gap-1 rounded-xl border border-danger-border bg-card px-2.5 py-1.5 text-xs font-bold text-danger-dark transition-colors hover:bg-danger-soft focus-visible:ring-3 focus-visible:ring-danger/30 focus-visible:outline-none"
                   aria-label={`Llamar a ${item.label}, número ${item.number}`}
                 >
                   <Phone className="size-3.5" aria-hidden="true" />
                   <span className="tabular-nums">{item.number}</span>
                   <span className="hidden font-semibold text-danger-dark/80 sm:inline">· {item.label}</span>
-                </button>
+                </CallLink>
               ))}
               <button
                 type="button"

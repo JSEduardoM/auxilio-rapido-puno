@@ -3,12 +3,13 @@
 import { Building2, Copy, MapPin, PhoneCall } from 'lucide-react'
 
 import { useAuxilio } from './app-context'
+import { CallLink } from './call-link'
 import { NATIONAL_LINES, PUNO_HOSPITALS, PUNO_TIPS } from './data'
 
 const CITY_ORDER = ['Puno', 'Juliaca', 'Ayaviri']
 
 export function DirectoryView() {
-  const { call, toast } = useAuxilio()
+  const { toast } = useAuxilio()
 
   const copy = async (number: string) => {
     try {
@@ -60,10 +61,10 @@ export function DirectoryView() {
                 <span className="pill pill-green shrink-0 tabular-nums">{line.number}</span>
               </div>
               <div className="mt-4 flex gap-2">
-                <button type="button" onClick={() => call(line.number)} className="btn btn-danger btn-sm flex-1">
+                <CallLink number={line.number} className="btn btn-danger btn-sm flex-1">
                   <PhoneCall className="size-4" aria-hidden="true" />
                   Llamar
-                </button>
+                </CallLink>
                 <button
                   type="button"
                   onClick={() => copy(line.number)}
@@ -110,14 +111,10 @@ export function DirectoryView() {
                     <p className="mt-1.5 text-sm leading-snug text-muted-foreground">{hospital.address}</p>
                     <p className="mt-1 text-sm font-semibold text-foreground">{hospital.note}</p>
                     <div className="mt-auto flex items-center gap-2 pt-4">
-                      <button
-                        type="button"
-                        onClick={() => call(hospital.number)}
-                        className="btn btn-danger btn-sm flex-1"
-                      >
+                      <CallLink number={hospital.number} className="btn btn-danger btn-sm flex-1">
                         <PhoneCall className="size-4" aria-hidden="true" />
                         <span className="tabular-nums">{hospital.display}</span>
-                      </button>
+                      </CallLink>
                       <button
                         type="button"
                         onClick={() => copy(hospital.number)}

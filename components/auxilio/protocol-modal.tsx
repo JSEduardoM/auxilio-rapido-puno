@@ -3,12 +3,13 @@
 import { Ban, MapPin, PhoneCall, TriangleAlert, X } from 'lucide-react'
 
 import { useAuxilio } from './app-context'
+import { CallLink } from './call-link'
 import type { Protocol } from './data'
 import { ProtocolIcon } from './icons'
 import { Modal } from './modal'
 
 export function ProtocolModal({ protocol, onClose }: { protocol: Protocol | null; onClose: () => void }) {
-  const { call, primaryNumber } = useAuxilio()
+  const { primaryNumber } = useAuxilio()
 
   return (
     <Modal open={Boolean(protocol)} onClose={onClose} labelledBy="protocol-modal-title">
@@ -66,10 +67,10 @@ export function ProtocolModal({ protocol, onClose }: { protocol: Protocol | null
           </div>
 
           <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" onClick={() => call()} className="btn btn-danger flex-1">
+            <CallLink className="btn btn-danger flex-1">
               <PhoneCall className="size-4" aria-hidden="true" />
               Llamar al {primaryNumber}
-            </button>
+            </CallLink>
             <button type="button" onClick={onClose} className="btn btn-outline">
               Cerrar
             </button>

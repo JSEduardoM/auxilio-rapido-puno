@@ -6,6 +6,20 @@ Aplicación web (PWA) de primeros auxilios pensada para la realidad de Puno y de
 
 ---
 
+## Capturas de pantalla
+
+Capturas tomadas de la aplicación en funcionamiento (vista móvil, 390 × 844 px; las imágenes están en [`docs/capturas`](./docs/capturas)).
+
+| Inicio | Guías | Protocolo |
+| --- | --- | --- |
+| ![Inicio: ¿Qué está pasando? con el protocolo P.A.S.](./docs/capturas/inicio.png) | ![Lista de protocolos con búsqueda y filtros por categoría](./docs/capturas/guias.png) | ![Detalle del protocolo de soroche con pasos numerados](./docs/capturas/protocolo-soroche.png) |
+| **Triaje** | **Resultado del triaje** | **Directorio** |
+| ![Triaje interactivo: primera pregunta de seis](./docs/capturas/triaje.png) | ![Resultado del triaje: verde, cuidado básico en casa](./docs/capturas/triaje-resultado.png) | ![Directorio de teléfonos de emergencia en Puno](./docs/capturas/directorio.png) |
+| **Botiquín** | **Ficha ICE** | **Vista de escritorio** |
+| ![Botiquín con conteo de ítems disponibles, por vencer y agotados](./docs/capturas/botiquin.png) | ![Ficha ICE con los datos médicos y contacto de emergencia](./docs/capturas/ficha-ice.png) | ![Inicio en pantalla de escritorio (768 px de ancho)](./docs/capturas/escritorio.png) |
+
+---
+
 ## ¿Qué incluye?
 
 ### 1. Llamada rápida de emergencia
@@ -145,6 +159,8 @@ components/auxilio/
 public/
   sw.js               Service worker de caché offline
   apple-icon.png      Ícono para iOS
+
+docs/capturas/        Capturas de pantalla usadas en este README
 ```
 
 Para agregar o modificar contenido basta con editar `components/auxilio/data.ts`: los tipos (`Protocol`, `KitItem`, `IceData`) obligan a mantener la estructura correcta y el resto de la interfaz se adapta automáticamente.

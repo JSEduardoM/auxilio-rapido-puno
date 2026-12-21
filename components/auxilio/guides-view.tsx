@@ -49,8 +49,8 @@ export function GuidesView() {
           Protocolos de primeros auxilios
         </h1>
         <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">
-          Pensados para el campo, el taller agroindustrial, la escuela y la casa. Cada guía incluye pasos ordenados,
-          señales de alarma y errores que debes evitar.
+          Pensados para la realidad de Puno y del Perú: el altiplano, la ceja de selva, la chacra, la escuela y la
+          casa. Cada guía incluye pasos ordenados, señales de alarma, errores que debes evitar y un consejo local.
         </p>
       </section>
 
@@ -113,7 +113,7 @@ export function GuidesView() {
         <div className="rounded-3xl border border-dashed border-border bg-card p-8 text-center">
           <p className="font-heading text-lg font-extrabold">No encontramos esa guía</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Prueba con palabras como «víbora», «calor», «torniquete» o «ojo».
+            Prueba con palabras como «soroche», «jergón», «helada», «Titicaca» o «ojo».
           </p>
           <button type="button" onClick={clearFilters} className="btn btn-primary btn-sm mt-4">
             Limpiar filtros

@@ -11,9 +11,11 @@ const TOTAL = TRIAGE_QUESTIONS.length
 function suggestedProtocolIds(answers: TriageAnswers) {
   const ids: string[] = []
   if (answers.unconscious || answers.breathing) ids.push('rcp')
+  if (answers.breathing) ids.push('ahogamiento')
   if (answers.bleeding) ids.push('hemorragia')
-  if (answers.chemical) ids.push('intoxicacion-agroquimica')
-  if (answers.moderate) ids.push('golpe-calor', 'picadura-vibora')
+  if (answers.chemical) ids.push('intoxicacion-agroquimica', 'monoxido-carbono')
+  if (answers.altitude) ids.push('hipotermia', 'soroche')
+  if (answers.moderate) ids.push('golpe-calor', 'picadura-vibora', 'mordedura-perro')
   return ids
 }
 
@@ -33,7 +35,9 @@ export function TriageView() {
   }
 
   if (step >= TOTAL) {
-    const isRed = Boolean(answers.unconscious || answers.breathing || answers.bleeding || answers.chemical)
+    const isRed = Boolean(
+      answers.unconscious || answers.breathing || answers.bleeding || answers.chemical || answers.altitude,
+    )
     const isYellow = !isRed && Boolean(answers.moderate)
     const level = isRed ? 'red' : isYellow ? 'yellow' : 'green'
 
@@ -44,10 +48,10 @@ export function TriageView() {
         : 'Verde · Cuidado básico en casa'
 
     const message = isRed
-      ? 'Llama ahora al número de emergencias, sigue el protocolo P.A.S. y aplica la guía correspondiente mientras llega la ayuda.'
+      ? 'Llama ahora al 106 (SAMU) o al 116 (Bomberos) —en Puno el 106 puede fallar—, sigue el protocolo P.A.S. y aplica la guía mientras llega la ayuda. Si no hay señal, envía a alguien a la posta o a la carretera.'
       : isYellow
-        ? 'Busca evaluación médica pronto, vigila los cambios y no dejes sola a la persona.'
-        : 'Limpia y protege la zona, mantén reposo y consulta si aparece alguna señal de alarma.'
+        ? 'Traslada a la persona al centro de salud más cercano, vigila los cambios y no la dejes sola.'
+        : 'Cuida en casa: limpia y protege la zona, mantén reposo y acude al centro de salud si aparece alguna señal de alarma.'
 
     const suggestions = suggestedProtocolIds(answers)
       .map(findProtocol)
@@ -140,8 +144,8 @@ export function TriageView() {
         </p>
         <h1 className="mt-3 text-3xl leading-[1.1] font-extrabold text-balance sm:text-4xl">Triaje interactivo</h1>
         <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">
-          Responde cinco preguntas rápidas para estimar el nivel de urgencia. Si la persona está en peligro, no esperes:
-          llama primero a emergencias.
+          Responde seis preguntas rápidas para estimar el nivel de urgencia, incluidas la altura, el frío y el agua. Si
+          la persona está en peligro, no esperes: llama primero a emergencias.
         </p>
       </section>
 

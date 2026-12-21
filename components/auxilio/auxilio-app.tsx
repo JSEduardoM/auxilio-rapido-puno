@@ -7,6 +7,7 @@ import {
   Contact,
   Cross,
   House,
+  MapPin,
   Phone,
   Settings2,
   Stethoscope,
@@ -17,6 +18,7 @@ import { cn } from '@/lib/utils'
 
 import { AuxilioContext, type AuxilioContextValue, type ViewId } from './app-context'
 import { DEFAULT_NUMBER, findProtocol, SECONDARY_NUMBERS, STORAGE_KEYS } from './data'
+import { DirectoryView } from './directory-view'
 import { DialModal, EmergencyNumberModal } from './emergency-modals'
 import { GuidesView } from './guides-view'
 import { HomeView } from './home-view'
@@ -29,6 +31,7 @@ const NAV_ITEMS: Array<{ id: ViewId; label: string; Icon: LucideIcon }> = [
   { id: 'inicio', label: 'Inicio', Icon: House },
   { id: 'guias', label: 'Guías', Icon: BookOpen },
   { id: 'triaje', label: 'Triaje', Icon: Stethoscope },
+  { id: 'directorio', label: 'Directorio', Icon: MapPin },
   { id: 'botiquin', label: 'Botiquín', Icon: BriefcaseMedical },
   { id: 'ice', label: 'Ficha ICE', Icon: Contact },
 ]
@@ -37,6 +40,7 @@ const BOTTOM_NAV_LABELS: Record<ViewId, string> = {
   inicio: 'Inicio',
   guias: 'Guías',
   triaje: 'Triaje',
+  directorio: 'Directorio',
   botiquin: 'Botiquín',
   ice: 'ICE',
 }
@@ -139,7 +143,7 @@ export default function AuxilioApp() {
               type="button"
               onClick={() => navigate('inicio')}
               className="flex shrink-0 items-center gap-2.5 rounded-2xl text-left focus-visible:ring-3 focus-visible:ring-primary/30 focus-visible:outline-none"
-              aria-label="Auxilio Rápido Agro, ir al inicio"
+              aria-label="Auxilio Rápido Puno, ir al inicio"
             >
               <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-primary-dark to-primary text-primary-foreground shadow-[0_6px_14px_rgba(20,108,67,0.25)]">
                 <Cross className="size-5" strokeWidth={2.6} aria-hidden="true" />
@@ -149,7 +153,7 @@ export default function AuxilioApp() {
                   Auxilio Rápido
                 </span>
                 <span className="mt-1 block text-[0.62rem] leading-none font-bold tracking-[0.14em] text-muted-foreground uppercase">
-                  Agro · Taller · Escuela
+                  Puno · Perú
                 </span>
               </span>
             </button>
@@ -225,8 +229,8 @@ export default function AuxilioApp() {
             </div>
           </div>
           <p className="container-app pb-2 text-[0.78rem] leading-snug text-muted-foreground">
-            Tu seguridad es lo primero. Esta guía es apoyo orientativo y no sustituye a los servicios de emergencia ni a
-            un profesional de la salud.
+            En Puno el 106 puede fallar: si no responde, marca el 116 o el hospital más cercano. Esta guía es apoyo
+            orientativo y no sustituye a los servicios de emergencia ni a un profesional de la salud.
           </p>
         </div>
 
@@ -235,6 +239,7 @@ export default function AuxilioApp() {
             {view === 'inicio' ? <HomeView /> : null}
             {view === 'guias' ? <GuidesView /> : null}
             {view === 'triaje' ? <TriageView /> : null}
+            {view === 'directorio' ? <DirectoryView /> : null}
 
             {view === 'botiquin' ? <KitView /> : null}
             {view === 'ice' ? <IceView /> : null}
@@ -245,7 +250,7 @@ export default function AuxilioApp() {
           className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
           aria-label="Navegación móvil"
         >
-          <div className="grid grid-cols-5">
+          <div className="grid grid-cols-6">
             {NAV_ITEMS.map((item) => {
               const active = view === item.id
               return (

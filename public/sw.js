@@ -1,4 +1,4 @@
-const CACHE = 'auxilio-agro-v1'
+const CACHE = 'auxilio-puno-v1'
 
 self.addEventListener('install', () => {
   self.skipWaiting()

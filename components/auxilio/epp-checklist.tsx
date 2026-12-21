@@ -21,9 +21,11 @@ export function EppChecklist() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 id="epp-title" className="text-lg font-extrabold">
-            Checklist antes de entrar al campo
+            Checklist antes de salir al campo
           </h3>
-          <p className="mt-0.5 text-sm text-muted-foreground">Revisa en 30 segundos lo esencial para trabajar seguro.</p>
+          <p className="mt-0.5 text-sm text-muted-foreground">
+            Revisa en 30 segundos lo esencial para la chacra, la obra o la escuela.
+          </p>
         </div>
         <span className={allDone ? 'pill pill-green' : 'pill pill-neutral'}>
           {allDone ? (

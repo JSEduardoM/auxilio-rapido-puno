@@ -9,13 +9,15 @@ const PAS_STEPS = [
   {
     letter: 'P',
     title: 'Proteger',
-    description: 'Asegura la escena para ti, para la víctima y para los testigos.',
+    description:
+      'Asegura la escena para ti, para la víctima y para los testigos: corta la energía, detén la máquina o aléjate del agua.',
     Icon: ShieldCheck,
   },
   {
     letter: 'A',
     title: 'Avisar',
-    description: 'Llama al número de emergencias e indica ubicación y estado.',
+    description:
+      'Llama al 106 (SAMU) o al 116 (Bomberos) e indica tu distrito, una referencia y el estado de la persona.',
     Icon: PhoneCall,
   },
   {
@@ -115,6 +117,11 @@ export function PasCard() {
           )
         })}
       </div>
+
+      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+        En Puno el 106 (SAMU) puede fallar: si no contesta, marca el 116 (Bomberos) o llama directo al hospital de tu
+        zona.
+      </p>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
         <div className="flex flex-wrap items-center gap-2">

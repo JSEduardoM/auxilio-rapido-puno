@@ -97,7 +97,7 @@ export function EmergencyNumberModal({ open, current, onClose, onSave }: Emergen
 
       <form onSubmit={handleSubmit}>
         <label htmlFor="emergency-number" className="field-label">
-          Teléfono local (bomberos, policía, ambulancia o emergencias)
+          Teléfono principal de emergencia (SAMU, bomberos, policía o tu hospital)
         </label>
         <input
           id="emergency-number"
@@ -109,29 +109,34 @@ export function EmergencyNumberModal({ open, current, onClose, onSave }: Emergen
           value={value}
           onChange={(event) => setValue(event.target.value)}
           className="input"
-          placeholder="Ej. 116"
+          placeholder="Ej. 106 o (051) 368682"
         />
 
         <div className="mt-3 flex flex-wrap gap-2">
-          {EMERGENCY_PRESETS.map((preset) => (
-            <button
-              key={preset}
-              type="button"
-              onClick={() => setValue(preset)}
-              aria-pressed={value === preset}
-              className={`rounded-xl border px-3 py-1.5 text-sm font-bold transition ${
-                value === preset
-                  ? 'border-primary bg-primary-soft text-primary-dark'
-                  : 'border-border bg-surface text-muted-foreground hover:bg-surface-soft'
-              }`}
-            >
-              {preset}
-            </button>
-          ))}
+          {EMERGENCY_PRESETS.map((preset) => {
+            const active = value === preset.number
+            return (
+              <button
+                key={preset.number}
+                type="button"
+                onClick={() => setValue(preset.number)}
+                aria-pressed={active}
+                className={`rounded-xl border px-3 py-1.5 text-left text-sm font-bold transition ${
+                  active
+                    ? 'border-primary bg-primary-soft text-primary-dark'
+                    : 'border-border bg-surface text-muted-foreground hover:bg-surface-soft'
+                }`}
+              >
+                <span className="block leading-tight">{preset.label}</span>
+                <span className="block text-xs font-semibold tabular-nums opacity-80">{preset.number}</span>
+              </button>
+            )
+          })}
         </div>
 
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Elige el número de tu localidad. Se guardará solo en este dispositivo y aparecerá en todos los botones de
+          En el Perú: 106 SAMU, 116 Bomberos y 105 Policía. En Puno el 106 ha tenido cortes: si no responde, usa el
+          116 o el número del hospital. Se guardará solo en este dispositivo y aparecerá en todos los botones de
           llamada.
         </p>
 

@@ -41,7 +41,9 @@ export function IceView() {
     event.preventDefault()
     const clean: IceData = {
       nombre: data.nombre.trim().slice(0, 80),
+      distrito: data.distrito.trim().slice(0, 80),
       sangre: data.sangre,
+      seguro: data.seguro,
       contacto: data.contacto.trim().slice(0, 30),
       alergias: data.alergias.trim().slice(0, 300),
       condiciones: data.condiciones.trim().slice(0, 300),
@@ -53,7 +55,9 @@ export function IceView() {
   }
 
   const phone = cleanPhone(data.contacto)
-  const hasData = Boolean(data.nombre || data.contacto || data.alergias || data.condiciones || data.sangre)
+  const hasData = Boolean(
+    data.nombre || data.distrito || data.contacto || data.alergias || data.condiciones || data.sangre || data.seguro,
+  )
 
   return (
     <div className="grid gap-4">
@@ -64,8 +68,9 @@ export function IceView() {
         </p>
         <h1 className="mt-3 text-3xl leading-[1.1] font-extrabold text-balance sm:text-4xl">Ficha ICE</h1>
         <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">
-          Guarda tus datos médicos y un contacto de emergencia para que cualquier persona pueda ayudar rápido. La
-          información se queda solo en este dispositivo.
+          Guarda tus datos médicos, tu distrito, tu seguro (SIS o EsSalud) y un contacto de emergencia para que
+          cualquier persona pueda ayudar rápido en una posta, centro de salud u hospital. La información se queda solo
+          en este dispositivo.
         </p>
       </section>
 
@@ -106,8 +111,40 @@ export function IceView() {
                 onChange={(event) => update('nombre', event.target.value)}
                 maxLength={80}
                 className="input"
-                placeholder="Ej. María Quispe"
+                placeholder="Ej. María Quispe Mamani"
               />
+            </div>
+
+            <div className="mb-3.5 grid gap-3.5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="ice-distrito" className="field-label">
+                  Distrito, provincia o comunidad
+                </label>
+                <input
+                  id="ice-distrito"
+                  type="text"
+                  value={data.distrito}
+                  onChange={(event) => update('distrito', event.target.value)}
+                  maxLength={80}
+                  className="input"
+                  placeholder="Ej. Comunidad de Chucuito, Puno"
+                />
+              </div>
+              <div>
+                <label htmlFor="ice-contacto" className="field-label">
+                  Contacto de emergencia (teléfono)
+                </label>
+                <input
+                  id="ice-contacto"
+                  type="tel"
+                  inputMode="tel"
+                  value={data.contacto}
+                  onChange={(event) => update('contacto', event.target.value)}
+                  maxLength={30}
+                  className="input"
+                  placeholder="Ej. +51 951 000 000"
+                />
+              </div>
             </div>
 
             <div className="mb-3.5 grid gap-3.5 sm:grid-cols-2">
@@ -133,19 +170,21 @@ export function IceView() {
                 </select>
               </div>
               <div>
-                <label htmlFor="ice-contacto" className="field-label">
-                  Contacto de emergencia (teléfono)
+                <label htmlFor="ice-seguro" className="field-label">
+                  Seguro de salud
                 </label>
-                <input
-                  id="ice-contacto"
-                  type="tel"
-                  inputMode="tel"
-                  value={data.contacto}
-                  onChange={(event) => update('contacto', event.target.value)}
-                  maxLength={30}
+                <select
+                  id="ice-seguro"
+                  value={data.seguro}
+                  onChange={(event) => update('seguro', event.target.value)}
                   className="input"
-                  placeholder="Ej. +51 999 000 000"
-                />
+                >
+                  <option value="">No especificado</option>
+                  <option value="SIS">SIS</option>
+                  <option value="EsSalud">EsSalud</option>
+                  <option value="Privado / EPS">Privado / EPS</option>
+                  <option value="Ninguno">Ninguno</option>
+                </select>
               </div>
             </div>
 
@@ -204,9 +243,21 @@ export function IceView() {
                 <dl>
                   <div className="border-b border-border py-3">
                     <dt className="text-xs font-extrabold tracking-wide text-muted-foreground uppercase">
+                      Distrito, provincia o comunidad
+                    </dt>
+                    <dd className="mt-0.5 text-lg font-bold break-words">{data.distrito || 'No registrado'}</dd>
+                  </div>
+                  <div className="border-b border-border py-3">
+                    <dt className="text-xs font-extrabold tracking-wide text-muted-foreground uppercase">
                       Grupo sanguíneo
                     </dt>
                     <dd className="mt-0.5 text-lg font-bold">{data.sangre || 'No especificado'}</dd>
+                  </div>
+                  <div className="border-b border-border py-3">
+                    <dt className="text-xs font-extrabold tracking-wide text-muted-foreground uppercase">
+                      Seguro de salud
+                    </dt>
+                    <dd className="mt-0.5 text-lg font-bold">{data.seguro || 'No especificado'}</dd>
                   </div>
                   <div className="border-b border-border py-3">
                     <dt className="text-xs font-extrabold tracking-wide text-muted-foreground uppercase">

@@ -2,7 +2,7 @@
 
 import { createContext, useContext } from 'react'
 
-export type ViewId = 'inicio' | 'guias' | 'triaje' | 'botiquin' | 'ice'
+export type ViewId = 'inicio' | 'guias' | 'triaje' | 'directorio' | 'botiquin' | 'ice'
 
 export interface AuxilioContextValue {
   view: ViewId

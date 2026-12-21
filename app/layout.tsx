@@ -17,17 +17,23 @@ const jakarta = Plus_Jakarta_Sans({
 })
 
 export const metadata: Metadata = {
-  title: 'Auxilio Rápido Agro | Primeros auxilios para el campo, el taller y la escuela',
+  title: 'Auxilio Rápido Puno | Primeros auxilios para el altiplano, la ceja de selva y la escuela',
   description:
-    'Guía interactiva de primeros auxilios para actividades agroindustriales y la vida diaria: protocolo P.A.S., triaje, RCP, agroquímicos, botiquín y ficha ICE. Funciona sin conexión.',
-  applicationName: 'Auxilio Rápido Agro',
+    'Guía interactiva de primeros auxilios adaptada al Perú y a Puno: soroche, hipotermia, agroquímicos, jergón, ahogamiento en el Titicaca, RCP, triaje, botiquín, ficha ICE y directorio de hospitales de Puno, Juliaca y Ayaviri. Funciona sin conexión.',
+  applicationName: 'Auxilio Rápido Puno',
   generator: 'v0.app',
   keywords: [
     'primeros auxilios',
-    'agroindustria',
+    'Puno',
+    'Perú',
+    'soroche',
+    'mal de altura',
+    'hipotermia',
     'protocolo P.A.S.',
     'RCP',
     'agroquímicos',
+    'Lago Titicaca',
+    'SAMU 106',
     'botiquín',
     'ficha ICE',
     'salud escolar',
@@ -35,7 +41,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'Auxilio Rápido',
+    title: 'Auxilio Puno',
   },
   icons: {
     apple: '/apple-icon.png',

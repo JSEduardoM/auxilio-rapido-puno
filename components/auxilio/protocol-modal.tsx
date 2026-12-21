@@ -1,6 +1,6 @@
 'use client'
 
-import { Ban, PhoneCall, TriangleAlert, X } from 'lucide-react'
+import { Ban, MapPin, PhoneCall, TriangleAlert, X } from 'lucide-react'
 
 import { useAuxilio } from './app-context'
 import type { Protocol } from './data'
@@ -42,6 +42,13 @@ export function ProtocolModal({ protocol, onClose }: { protocol: Protocol | null
           </ol>
 
           <div className="mt-3 grid gap-2.5">
+            <div className="callout callout-green">
+              <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              <p>
+                <strong className="font-extrabold">En Puno: </strong>
+                {protocol.localTip}
+              </p>
+            </div>
             <div className="callout callout-danger">
               <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               <p>

@@ -4,13 +4,17 @@ import {
   Brain,
   Bug,
   Clock,
+  CloudFog,
   Droplets,
   Eye,
   Flame,
   HeartPulse,
+  Mountain,
+  PawPrint,
   Phone,
   Scissors,
   ShieldCheck,
+  Snowflake,
   SprayCan,
   Sun,
   Thermometer,
@@ -46,6 +50,10 @@ export const ICONS: Record<IconKey, LucideIcon> = {
   alert: TriangleAlert,
   clock: Clock,
   water: Waves,
+  mountain: Mountain,
+  snow: Snowflake,
+  paw: PawPrint,
+  gas: CloudFog,
 }
 
 export function ProtocolIcon({ name, className }: { name: IconKey; className?: string }) {

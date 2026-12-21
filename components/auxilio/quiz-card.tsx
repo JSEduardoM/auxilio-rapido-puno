@@ -55,7 +55,9 @@ export function QuizCard() {
           <h3 id="quiz-title" className="text-lg font-extrabold">
             Reto del brigadista
           </h3>
-          <p className="mt-0.5 text-sm text-muted-foreground">Seis preguntas para practicar lo aprendido en clase.</p>
+          <p className="mt-0.5 text-sm text-muted-foreground">
+            Seis preguntas sobre primeros auxilios en el Perú y en Puno.
+          </p>
         </div>
         <span className="pill pill-green">{finished ? `${score} / ${TOTAL}` : `Pregunta ${index + 1}`}</span>
       </div>

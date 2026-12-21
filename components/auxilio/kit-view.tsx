@@ -101,9 +101,12 @@ export function KitView() {
           <BriefcaseMedical className="size-3.5" aria-hidden="true" />
           Inventario local
         </p>
-        <h1 className="mt-3 text-3xl leading-[1.1] font-extrabold text-balance sm:text-4xl">Botiquín de campo y taller</h1>
+        <h1 className="mt-3 text-3xl leading-[1.1] font-extrabold text-balance sm:text-4xl">
+          Botiquín para la casa, la chacra y el viaje
+        </h1>
         <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">
-          Controla qué tienes disponible, qué está por vencer y qué falta reponer antes de la próxima jornada.
+          Controla qué tienes disponible, qué está por vencer y qué falta reponer antes de la próxima jornada o del
+          viaje a la ciudad. Incluye manta térmica y protector solar para la altura.
         </p>
       </section>
 
@@ -141,7 +144,7 @@ export function KitView() {
               value={name}
               onChange={(event) => setName(event.target.value)}
               maxLength={80}
-              placeholder="Ej. Gasas estériles, suero oral…"
+              placeholder="Ej. Manta térmica, gasas, suero oral…"
               className="input"
               required
             />
